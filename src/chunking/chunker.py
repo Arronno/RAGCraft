@@ -2,10 +2,15 @@
 Split extracted text into chunks for semantic search.
 """
 
+import logging
+
 from collections.abc import Sequence
 from langchain_core.documents import Document
 from src.ingestion.loader import LoadedText, PDFPage
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+
+logger = logging.getLogger(name=__name__)
 
 
 def chunk_documents(
@@ -32,4 +37,5 @@ def chunk_documents(
             splitter.create_documents(texts=[document.text], metadatas=[metadata])
         )
 
+    logger.info(msg=f"Created {len(chunks)} chunks from {len(documents)} input items")
     return chunks
