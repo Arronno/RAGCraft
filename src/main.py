@@ -20,7 +20,8 @@ async def lifespan(app: FastAPI):
     Load settings and initialize resources once per server process.
     """
     load_dotenv()
-    configure_logging()
+    log_file = os.getenv(key="RAGCRAFT_LOG_FILE") or "./logs/ragcraft.log"
+    configure_logging(log_file=log_file)
     state = app.state
     state.chunk_size = int(os.getenv(key="CHUNK_SIZE", default="800"))
     state.chunk_overlap = int(os.getenv(key="CHUNK_OVERLAP", default="100"))
